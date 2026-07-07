@@ -1,0 +1,83 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "List Page";
+}
+@model List<STUmanager.Models.DTO.StudentDto>
+
+<h1>Student's List</h1>
+
+<form class="mt-5" asp-action="List" method="get">
+    <input type="text" name="searchString" placeholder="Name" />
+    <input type="number" name="ageFrom" placeholder="From age:" />
+    <input type="number" name="ageTo" placeholder="To age:" />
+    <button type="submit" class="btn btn-secondary">Search</button>
+</form>
+
+
+<div class="dropdown mt-3" >
+    <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+        Sort By:
+    </a>
+
+    <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+        <li><a class="link-offset-2 link-underline link-underline-opacity-0 dropdown-item" asp-action="List" asp-route-sortOrder="name_asc">Alphabet</a></li>
+        <li><a class="link-offset-2 link-underline link-underline-opacity-0 dropdown-item" asp-action="List" asp-route-sortOrder="age_asc"> Age </a> </li>
+       
+    </ul>
+</div>
+
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Age</th>
+            <th> </th>
+            <th> </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var student in Model)
+        {
+          <tr>
+              <td>@student.Id</td>
+              <td>@student.Name</td>
+              <td>@student.Phone</td>
+              <td>@student.Age</td>
+              <td>
+                  <a class="btn btn-primary" asp-controller="Admin" asp-action="Edit" asp-route-id="@student.Id">Edit</a>
+              </td>
+                <td>
+                   <form asp-action="Delete" asp-controller="Admin" method="post">
+                       <input type="hidden" name="id" value="@student.Id" />
+                       <button type="submit" class="btn btn-danger">Delete</button>
+                   </form>
+                </td>
+          </tr>
+        }
+    </tbody>
+</table>
+
+@* pagination *@
+<nav aria-label="Page navigation example">
+    <ul class="pagination">
+        <li class="page-item">
+            <a class="page-link" href="#" aria-label="Previous">
+                <span aria-hidden="true">&laquo;</span>
+            </a>
+        </li>
+        <li class="page-item"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item">
+            <a class="page-link" href="#" aria-label="Next">
+                <span aria-hidden="true">&raquo;</span>
+            </a>
+        </li>
+    </ul>
+</nav>
